@@ -7,3 +7,8 @@ I have no arguments to convince you that building another engine is a good idea.
 
 Building a game engine is hard and the necessary skill are completely different from creating a game.
 The Spatial Engine stills pretty simple and also really far from complete. But if its a good idea, the community will embrace it.
+
+## Index
+- [Introduction](https://github.com/luizgabriel/Spatial.Engine/wiki)
+- [External Dependencies](https://github.com/luizgabriel/Spatial.Engine/wiki/External-Dependencies)
+- [Building on Windows](https://github.com/luizgabriel/Spatial.Engine/wiki/Building-on-Windows)
