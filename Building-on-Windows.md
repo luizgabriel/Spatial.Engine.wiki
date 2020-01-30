@@ -84,4 +84,4 @@ cmake --build . --config Debug --target Spatial.Sandbox
 ```
 Its too much to remember, so we may stick with the 21 century option with the nice UI abstraction.
 
-Just press `CTRL + SHIFT + P` and select `Cmake: Configure`. The first time you run the configure step will take some time, but if you configure everything properly, it will work. Now, `F5` key or `CTRL + SHIFT + P` + `Cmake: Build` and the build process will start. The first time always take ages, because conan will start building all external dependencies before proceed to build the actual engine.
+Just press `CTRL + SHIFT + P` and select `Cmake: Configure`. The first time you run the configure step will take some time, but if you configure everything properly, it will work. Now, `F5` key or `CTRL + SHIFT + P` with `Cmake: Build` and the build process will start. The first time always take ages, because conan will start building all external dependencies before proceed to build the actual engine.
