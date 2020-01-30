@@ -66,6 +66,7 @@ With the Visual Studio Code open in the `SpatialEngine` folder, press `CTRL + SH
  and select the first option.
 
 Change to `Workspace` settings and on the `Search Settings` text input type `cmake` and then set these options:
+
 ![build directory](https://i.imgur.com/HUNRAeF.png)
 ![configure variables](https://i.imgur.com/kX7KRql.png)
 ![generator](https://i.imgur.com/MdvMa0d.png)
