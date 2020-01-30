@@ -13,7 +13,7 @@ Now, install all these tools:
   >
   > ![LLVM Option](https://devblogs.microsoft.com/cppblog/wp-content/uploads/sites/9/2019/04/Clang-Compilers-for-Windows-Installer-Annotated.png)
 - [Visual Studio 2017 Community](https://my.visualstudio.com/Downloads?q=Visual%20Studio%20Community%202017)
-  > Yes, you'll need both 2019 and 2017 version to make it work. (Weird window's stuffs)
+  > Yes, you'll need both 2019 and 2017 version to make it work. (Weird window's things)
   > - Install this [LLVM Toolchain extension](https://marketplace.visualstudio.com/items?itemName=LLVMExtensions.llvm-toolchain)
 - [Visual Studio Code](https://code.visualstudio.com/)
   > - Install the [C++ Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
