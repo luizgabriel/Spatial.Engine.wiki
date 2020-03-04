@@ -12,3 +12,4 @@ The Spatial Engine stills pretty simple and also really far from complete. But i
 - [Introduction](https://github.com/luizgabriel/Spatial.Engine/wiki)
 - [External Dependencies](https://github.com/luizgabriel/Spatial.Engine/wiki/External-Dependencies)
 - [Building on Windows](https://github.com/luizgabriel/Spatial.Engine/wiki/Building-on-Windows)
+- [Getting Started](https://github.com/luizgabriel/Spatial.Engine/wiki/Getting-Started)
