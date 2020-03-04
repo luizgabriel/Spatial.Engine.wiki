@@ -31,7 +31,7 @@ int main(int arc, char *argv[])
 ```
 ###### See also [Spatial.Sandbox/src/main.cpp#L21](https://github.com/luizgabriel/Spatial.Engine/blob/b05a07a95308b8663a2370e4b4b71f27f9f893c3/Spatial.Sandbox/src/main.cpp#L21)
 
-## File System
+## The File System
 Well, let's understand step by step how it all happens.
 First, we inform the directory system where our assets are:
 ```cpp
@@ -46,7 +46,7 @@ auto app = Application{};
 ```
 In this line we start the application. Here nothing special happens yet, because an application is a cart without wheels until we connect its subsystems to it. The application's function is to organize the main loop.
 
-## The window
+## The Main Window
 The application will configure the necessary context for the creation of a window where we will start the graphics systems.
 ```
 auto window = app.getWindowContext().createWindow(1280, 720, "Spatial Engine");
@@ -60,35 +60,35 @@ auto rendering = RenderingSystem{std::move(window)};
 ```
 The rendering system uses the [google/filament](https://github.com/google/filament) library internally, so you will see several calls to the library's namespace in the following explanations.
 
-## O Sistema de Input Padrão
+##  The Default Input System
 ```cpp
 auto input = InputSystem{};
 ```
-O sistema de *input* (entrada) padrão, é responsável por atualizar o estado global dos componentes de entrada. Enquanto esse sistema funciona. Quando precisamos saber se um input foi pressionado só precisamos digitar:
+The standard *input* system is responsible for updating the global state of the input components. While this system works. When we need to know if an input was pressed, we just need to type:
 ```cpp
 if (Input::released(Key::G))
    myFlag = !myFlag;
 ```
-###### Veja [Spatial.Sandbox/src/SandboxInterface.cpp#L100](https://github.com/luizgabriel/Spatial.Engine/blob/b05a07a95308b8663a2370e4b4b71f27f9f893c3/Spatial.Sandbox/src/SandboxInterface.cpp#L100)
+###### See also [Spatial.Sandbox/src/SandboxInterface.cpp#L100](https://github.com/luizgabriel/Spatial.Engine/blob/b05a07a95308b8663a2370e4b4b71f27f9f893c3/Spatial.Sandbox/src/SandboxInterface.cpp#L100)
 
-> OBS.: Até agora vimos só dois estados globais na aplicação. O `Asset` (onde informamos o diretório absoluto dos recursos) e o `Input` (Onde checamos entradas de teclado e mouse). Por enquanto, só existem esses dois objetos globais em todo o sistema da engine, por decisões de arquitetura do projeto. Não é muito saudável encher projetos com singletons e variaveis globais, então nos restringimos a apenas esses dois.
+> NOTE: So far we have only seen two global states in the application. `Asset` (where we inform the absolute resource directory) and` Input` (Where we check keyboard and mouse inputs). For now, there are only these two global objects in the entire engine system, due to design architecture decisions. It is not very healthy to fill projects with singletons and global variables, so we restrict ourselves to just those two.
 
-## Sistema de Interface do Usuário
+## The User Interface System
 ```
 auto ui = UserInterfaceSystem{rendering, path{"fonts"} / "Roboto-Medium.ttf"};
 ```
-Este sistema é responsável configurar o [ocornut/imgui](https://github.com/ocornut/imgui). Uma biblioteca interessante que usamos para renderizar facilmente interfaces gráficas sem usar os componentes do sistema operacional. Ele depende diretamente do Sistema de Renderização, por isso, existe essa dependência explícita no construtor do objeto. Além disso, no construtor informamos que a fonte padrão fica em `fonts/Roboto-Medium.ttf`. Este caminho é relativo ao que informamos no sistema de arquivos como a pasta de recursos.
+This system is responsible for configuring [ocornut/imgui](https://github.com/ocornut/imgui). An interesting library that we use to easily render graphical interfaces without using the components of the operating system. It depends directly on the Rendering System, so there is this explicit dependency on the object's constructor. In addition, in the constructor we inform that the default font is in `fonts/Roboto-Medium.ttf`. This path is relative to what is reported in the file system as the resource folder.
 
-## Sistemas do Usuário
+## The User Systems
 Bom, esses são os sistemas principais da engine. Entretanto, você não precisa ficar preso a eles. Pode muito bem substituí-los e/ou adicionar os seus próprios. No códigos, criamos um sistema simples onde embarcamos o código de aplicação de visualização. Nela podemos ver um simples modelo tridimensional com textura e material.
 ```
 auto sandbox = Sandbox{rendering};
 ```
 
-Explicamos como criar sistemas posteriormente. Agora, vamos nos concentrar nesta linha:
+We explain how to create systems later. Now, let's focus on this line:
 ```
 connect(app, &rendering, &input, &ui, &sandbox);
 ```
-É aqui que a mágica acontece. A aplicação conta com um sistema de fila de eventos implementada usando a [skypjack/entt](https://github.com/skypjack/entt). Esta função `connect` usa as propriedades mágicas da metaprogramação para conectar a rotina da aplicação aos subsistemas.
+This is where the magic happens. The application has an event queuing system implemented using [skypjack/entt](https://github.com/skypjack/entt). This `connect()` function uses the magical properties of metaprogramming to connect the application routine to the subsystems.
 
 
