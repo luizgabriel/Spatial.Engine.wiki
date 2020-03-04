@@ -4,13 +4,13 @@ The project is separated in two main folders:
 ```
 Spatial.Engine
 │   README.md
-└── Spatial.Core (Contém tudo que a engine oferece para você)
-└── Spatial.Sandbox (Uma caixinha de areia para você brincar com a engine)
+└── Spatial.Core (Contains everything the engine offers for you)
+└── Spatial.Sandbox (A sandbox for you to play with the engine)
 ```
 
-Você pode dar uma olhada na pasta `Spatial.Core` para entender como foram implementados os detalhes mais sombrios. Mas por enquanto vamos entender como o `Spatial.Sandbox` faz uso das funcionalidades da engine.
+You can take a look at the `Spatial.Core` folder to understand how the darker details have been implemented. But for now we will understand how `Spatial.Sandbox` makes use of the engine's features.
 
-Se você abrir o arquivo `Spatial.Sandbox\src\main.cpp`, verá o ponto de partida do executável.
+If you open the file `Spatial.Sandbox\src\main.cpp`, you will see the starting point of the executable.
 ```cpp
 int main(int arc, char *argv[])
 {
@@ -29,36 +29,36 @@ int main(int arc, char *argv[])
     return app.run();
 }
 ```
-###### Veja [Spatial.Sandbox/src/main.cpp#L21](https://github.com/luizgabriel/Spatial.Engine/blob/b05a07a95308b8663a2370e4b4b71f27f9f893c3/Spatial.Sandbox/src/main.cpp#L21)
+###### See also [Spatial.Sandbox/src/main.cpp#L21](https://github.com/luizgabriel/Spatial.Engine/blob/b05a07a95308b8663a2370e4b4b71f27f9f893c3/Spatial.Sandbox/src/main.cpp#L21)
 
-## Sistema de Arquivos
-Bom, vamos entender passo a passo como tudo acontece.
-Primeiro, informamos para o sistema de diretórios onde estão os nossos recursos (assets):
+## File System
+Well, let's understand step by step how it all happens.
+First, we inform the directory system where our assets are:
 ```cpp
  auto binaryPath = path{argv[0]}.parent_path();
  Asset::init(binaryPath.parent_path() / "assets");
 ```
-Desta forma, toda vez que lermos um arquivo, ele estará relativo a este diretório. No caso, quando o projeto é compilado ele vai para uma pasta chamado `assets/` ao lado da pasta do executável. Este deve ser o primeiro comando a executar para garantir que todos os arquivos necessários serão lidos corretamente.
+This way, whenever we read a file, it will be relative to that directory. In this case, when the project is compiled it goes to a folder called `assets/` next to the executable folder. This should be the first command to execute to ensure that all necessary files are read correctly.
 
-## O Sistema da Aplicação
+## The Application System
 ```cpp
 auto app = Application{};
 ```
-Nesta linha inicializamos a aplicação. Aqui não acontece nada de especial ainda, porque uma aplicação é um carrinho sem rodas enquanto não conectamos seus subsistemas a ele. A função da aplicação é organizar o loop principal.
+In this line we start the application. Here nothing special happens yet, because an application is a cart without wheels until we connect its subsystems to it. The application's function is to organize the main loop.
 
-## A Janela
-A aplicação irá configurar o contexto necessário para a criação de uma janela onde inicializaremos os sistemas gráficos.
+## The window
+The application will configure the necessary context for the creation of a window where we will start the graphics systems.
 ```
 auto window = app.getWindowContext().createWindow(1280, 720, "Spatial Engine");
 ```
-Nesta linha, criamos uma janela de 1280 x 720 *pixels* com `Spatial Engine` como título. O objeto `window` é só temporário, porque ele deve pertencer ao Sistema de Renderização.
+In this line, we created a 1280 x 720 *pixels* window with `Spatial Engine` as the title. The `window` object is only temporary, because it must belong to the Rendering System.
 
-## O Sistema de Renderização
-Ele que toma conta de rotina de atualização dos gráficos (o pipeline gráfico). Para isso, o sistema precisa ter controle sobre o *lifetime* da janela, então nós damos o controle a ele com o `std::move(window)`
+## The Rendering System
+He who takes care of the graphics update routine (the graphic pipeline). For this, the system needs to have control over the object lifetime of the window, so we give it control with `std::move(window)`
 ```cpp
 auto rendering = RenderingSystem{std::move(window)};
 ```
-O sistema de renderização usa a biblioteca [google/filament](https://github.com/google/filament) internamente, então você verá várias chamadas ao *namespace* da biblioteca nas próximas explicações.
+The rendering system uses the [google/filament](https://github.com/google/filament) library internally, so you will see several calls to the library's namespace in the following explanations.
 
 ## O Sistema de Input Padrão
 ```cpp
