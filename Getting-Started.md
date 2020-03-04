@@ -48,7 +48,7 @@ In this line we start the application. Here nothing special happens yet, because
 
 ## The Main Window
 The application will configure the necessary context for the creation of a window where we will start the graphics systems.
-```
+```cpp
 auto window = app.getWindowContext().createWindow(1280, 720, "Spatial Engine");
 ```
 In this line, we created a 1280 x 720 *pixels* window with `Spatial Engine` as the title. The `window` object is only temporary, because it must belong to the Rendering System.
@@ -74,7 +74,7 @@ if (Input::released(Key::G))
 > NOTE: So far we have only seen two global states in the application. `Asset` (where we inform the absolute resource directory) and` Input` (Where we check keyboard and mouse inputs). For now, there are only these two global objects in the entire engine system, due to design architecture decisions. It is not very healthy to fill projects with singletons and global variables, so we restrict ourselves to just those two.
 
 ## The User Interface System
-```
+```cpp
 auto ui = UserInterfaceSystem{rendering, path{"fonts"} / "Roboto-Medium.ttf"};
 ```
 This system is responsible for configuring [ocornut/imgui](https://github.com/ocornut/imgui). An interesting library that we use to easily render graphical interfaces without using the components of the operating system. It depends directly on the Rendering System, so there is this explicit dependency on the object's constructor. In addition, in the constructor we inform that the default font is in `fonts/Roboto-Medium.ttf`. This path is relative to what is reported in the file system as the resource folder.
