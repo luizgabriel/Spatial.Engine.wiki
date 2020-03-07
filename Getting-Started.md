@@ -1,4 +1,4 @@
-Now, lets' dive into the usage details of the Spatial Engine.
+Now, let's dive into the usage details of the Spatial Engine.
 
 The project is separated in two main folders:
 ```
@@ -71,7 +71,7 @@ if (Input::released(Key::G))
 ```
 ###### See also [Spatial.Sandbox/src/SandboxInterface.cpp#L100](https://github.com/luizgabriel/Spatial.Engine/blob/b05a07a95308b8663a2370e4b4b71f27f9f893c3/Spatial.Sandbox/src/SandboxInterface.cpp#L100)
 
-> NOTE: So far we have only seen two global states in the application. `Asset` (where we inform the absolute resource directory) and` Input` (Where we check keyboard and mouse inputs). For now, there are only these two global objects in the entire engine system, due to design architecture decisions. It is not very healthy to fill projects with singletons and global variables, so we restrict ourselves to just those two.
+> NOTE: So far we have only seen two global states in the application. `Asset` (where we inform the absolute resource directory) and `Input` (Where we check keyboard and mouse inputs). For now, there are only these two global objects in the entire engine system, due to design architecture decisions. It is not very healthy to fill projects with singletons and global variables, so we restrict ourselves to just those two.
 
 ## The User Interface System
 ```cpp
