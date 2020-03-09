@@ -9,7 +9,7 @@ Now, install all these tools:
 - [LLVM](https://github.com/llvm/llvm-project/releases/)
   > Scroll down until you see LLVM-9.0.***-win64.exe**
 - [Visual Studio 2019 Community](https://visualstudio.microsoft.com/pt-br/downloads/)
-  > Make sure to make these options:
+  > Make sure to mark these options:
   >
   > ![LLVM Option](https://devblogs.microsoft.com/cppblog/wp-content/uploads/sites/9/2019/04/Clang-Compilers-for-Windows-Installer-Annotated.png)
 
@@ -43,7 +43,7 @@ CXX=C:/PROGRA~1/LLVM/bin/clang-cl.exe
 The `compiler.toolset=ClangCl` is not a valid toolset option. 
 To make it valid, we'll need to change the `settings.yml` file inside the `.conan` directory.
 
-```toml
+```yml
 Visual Studio: &visual_studio
     runtime: [MD, MT, MTd, MDd] # <--- Add "MT" and "MTd"
     version: ["8", "9", "10", "11", "12", "14", "15", "16"]
