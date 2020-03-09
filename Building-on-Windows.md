@@ -38,7 +38,6 @@ build_type=Release
 [env]
 CC="C:/Program Files/LLVM/bin/clang-cl.exe"
 CXX="C:/Program Files/LLVM/bin/clang-cl.exe"
-CONAN_CMAKE_GENERATOR=Visual Studio 16 2019
 ```
 
 The `compiler.toolset=ClangCl` is not a valid toolset option. 
@@ -104,7 +103,7 @@ Create a file `CMakeSettings.json` inside the project directory.
 Make sure these added paths make sense in your computer.
 
 
-All these options with hint Visual Studio to build the project with clang and the correct options, like if we're building in command line with:
+All these options will hint Visual Studio to build the project with MSVC-like Clang, like if we're building in command line with:
 
 ```sh
 mkdir -p out/build/x86-Clang-Debug
