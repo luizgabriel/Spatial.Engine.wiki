@@ -36,8 +36,8 @@ build_type=Release
 [build_requires]
 
 [env]
-CC="C:/Program Files/LLVM/bin/clang-cl.exe"
-CXX="C:/Program Files/LLVM/bin/clang-cl.exe"
+CC=C:/PROGRA~1/LLVM/bin/clang-cl.exe
+CXX=C:/PROGRA~1/LLVM/bin/clang-cl.exe
 ```
 
 The `compiler.toolset=ClangCl` is not a valid toolset option. 
@@ -73,7 +73,7 @@ Create a file `CMakeSettings.json` inside the project directory.
 {
   "configurations": [
     {
-      "name": "x86-Clang-Debug",
+      "name": "x64-Clang-Debug",
       "generator": "Visual Studio 16 2019",
       "configurationType": "Debug",
       "buildRoot": "${projectDir}\\out\\build\\${name}",
@@ -82,8 +82,8 @@ Create a file `CMakeSettings.json` inside the project directory.
       "cmakeCommandArgs": "",
       "buildCommandArgs": "\\v:minimal",
       "ctestCommandArgs": "",
-      "inheritEnvironments": [ "clang_cl_x86" ],
-      "intelliSenseMode": "windows-clang-x86",
+      "inheritEnvironments": [ "clang_cl_x64" ],
+      "intelliSenseMode": "windows-clang-x64",
       "variables": [
         {
           "name": "CMAKE_CXX_COMPILER",
@@ -106,12 +106,11 @@ Make sure these added paths make sense in your computer.
 All these options will hint Visual Studio to build the project with MSVC-like Clang, like if we're building in command line with:
 
 ```sh
-mkdir -p out/build/x86-Clang-Debug
-cd out/build/x86-Clang-Debug
-cmake ../../../ -G "Visual Studio 16 2019" -A Win32  -T "ClangCl"
+mkdir -p out/build/x64-Clang-Debug
+cd out/build/x64-Clang-Debug
+cmake ../../../ -G "Visual Studio 16 2019" -A x64  -T "ClangCl"
   \ -DCMAKE_CXX_COMPILER:FILEPATH="C:/Program Files/LLVM/bin/clang-cl.exe"
   \ -DCMAKE_C_COMPILER:FILEPATH="C:/Program Files/LLVM/bin/clang-cl.exe"
-  \ -DCMAKE_TOOLCHAIN_FILE="C:/vcpkg/scripts/buildsystems/vcpkg.cmake"
   \ -DCMAKE_CONFIGURATION_TYPES="Debug"
 cmake --build . --config Debug --target Spatial.Sandbox
 ```
