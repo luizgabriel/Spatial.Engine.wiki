@@ -74,7 +74,7 @@ Create a file `CMakeSettings.json` inside the project directory.
   "configurations": [
     {
       "name": "x64-Clang-Debug",
-      "generator": "Visual Studio 16 2019",
+      "generator": "Visual Studio 16 2019 Win64",
       "configurationType": "Debug",
       "buildRoot": "${projectDir}\\out\\build\\${name}",
       "installRoot": "${projectDir}\\out\\install\\${name}",
