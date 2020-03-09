@@ -12,15 +12,10 @@ Now, install all these tools:
   > Make sure to make these options:
   >
   > ![LLVM Option](https://devblogs.microsoft.com/cppblog/wp-content/uploads/sites/9/2019/04/Clang-Compilers-for-Windows-Installer-Annotated.png)
-- [Visual Studio Code](https://code.visualstudio.com/)
-  > - Install the [C++ Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
-  > - Install the [CMake Extension](https://marketplace.visualstudio.com/items?itemName=twxs.cmake)
-  > - Install the [CMake Tools Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
-- [VCPKG](https://github.com/microsoft/vcpkg)
 
 ### 3.1 Configuring Conan
 
-By default, Conan will look for a MinGW installation looking for GCC, and that's not what we want. So we'll need to creating a new conan profile defining all the configuration we want. So, find the profiles folder in `C:\\Users\YOUR_USER\.conan\profiles` and create a file called `clang` (without extension) and put this:
+By default, Conan will look for a MinGW installation looking for GCC, and that's not what we want. So we'll need to creating a new conan profile defining all the configuration we want. So, find the profiles folder in `C:\\Users\%USERNAME%\.conan\profiles` and create a file called `clang` (without extension) and put this:
 ```
 [settings]
 os=Windows
@@ -30,17 +25,36 @@ arch_build=x86_64
 
 compiler=Visual Studio
 compiler.version=16
-compiler.toolset=ClangCL
+compiler.toolset=ClangCl
 compiler.runtime=MTd
 compiler.cppstd=17
 
-build_type=Debug
+build_type=Release
+
+[options]
+
+[build_requires]
+
+[env]
+CC="C:/Program Files/LLVM/bin/clang-cl.exe"
+CXX="C:/Program Files/LLVM/bin/clang-cl.exe"
+CONAN_CMAKE_GENERATOR=Visual Studio 16 2019
 ```
 
-The `compiler.toolset=ClangCL` is not a valid toolset option. To make it valid, we'll need to change the `settings.yml` file inside the `.conan` directory.
+The `compiler.toolset=ClangCl` is not a valid toolset option. 
+To make it valid, we'll need to change the `settings.yml` file inside the `.conan` directory.
 
-![.conan\settings.yml](https://i.imgur.com/MoNiwmf.png)
-
+```toml
+Visual Studio: &visual_studio
+    runtime: [MD, MT, MTd, MDd] # <--- Add "MT" and "MTd"
+    version: ["8", "9", "10", "11", "12", "14", "15", "16"]
+    toolset: [None, v90, v100, v110, v110_xp, v120, v120_xp,
+              v140, v140_xp, v140_clang_c2, LLVM-vs2012, LLVM-vs2012_xp,
+              LLVM-vs2013, LLVM-vs2013_xp, LLVM-vs2014, LLVM-vs2014_xp,
+              LLVM-vs2017, LLVM-vs2017_xp, v141, v141_xp, v141_clang_c2, v142, 
+              ClangCl] # <--- add this
+    cppstd: [None, 14, 17, 20]
+```
 Make sure you have added the highlighted parts.
 
 ### 3.2 Setting up the Workspace
@@ -54,30 +68,52 @@ Now run the setup script:
 ./Scripts/SetupDependencies.sh
 ```
 
-### 3.3 Visual Studio Code
-We're not using Visual Studio as an IDE (just as build tool) because its cmake integration is still buggy when working with LLVM toolset, so you'll need to use Visual Studio Code as your IDE for debugging and building the Spatial Engine.
-If you installed all required extensions, you'll just need to set some cmake configuration options.
+### 3.3 Visual Studio 2019
+Create a file `CMakeSettings.json` inside the project directory.
+```json
+{
+  "configurations": [
+    {
+      "name": "x86-Clang-Debug",
+      "generator": "Visual Studio 16 2019",
+      "configurationType": "Debug",
+      "buildRoot": "${projectDir}\\out\\build\\${name}",
+      "installRoot": "${projectDir}\\out\\install\\${name}",
+      "cmakeExecutable": "C:/Program Files/CMake/bin/cmake.exe",
+      "cmakeCommandArgs": "",
+      "buildCommandArgs": "\\v:minimal",
+      "ctestCommandArgs": "",
+      "inheritEnvironments": [ "clang_cl_x86" ],
+      "intelliSenseMode": "windows-clang-x86",
+      "variables": [
+        {
+          "name": "CMAKE_CXX_COMPILER",
+          "value": "C:/Program Files/LLVM/bin/clang-cl.exe",
+          "type": "FILEPATH"
+        },
+        {
+          "name": "CMAKE_C_COMPILER",
+          "value": "C:/Program Files/LLVM/bin/clang-cl.exe",
+          "type": "FILEPATH"
+        }
+      ]
+    }
+  ]
+}
+```
+Make sure these added paths make sense in your computer.
 
-With the Visual Studio Code open in the `SpatialEngine` folder, press `CTRL + SHIFT + P`, type `Open Settings (UI)`
- and select the first option.
 
-Change to `Workspace` settings and on the `Search Settings` text input type `cmake` and then set these options:
+All these options with hint Visual Studio to build the project with clang and the correct options, like if we're building in command line with:
 
-![build directory](https://i.imgur.com/HUNRAeF.png)
-![configure variables](https://i.imgur.com/kX7KRql.png)
-![generator](https://i.imgur.com/MdvMa0d.png)
-![platform](https://i.imgur.com/2QckZvG.png)
-![toolset](https://i.imgur.com/MuaWWJu.png)
-
-These options will tell visual studio to configure cmake just like this:
 ```sh
-mkdir -p out/build
-cd out/build
-cmake ../.. -G "Visual Studio 16 2019" -A x64 -T LLVM \
-      -DCMAKE_BUILD_TYPE=Debug \
-      -DCMAKE_TOOLCHAIN_FILE="C:/vcpkg/scripts/buildsystems/vcpkg.cmake"
+mkdir -p out/build/x86-Clang-Debug
+cd out/build/x86-Clang-Debug
+cmake ../../../ -G "Visual Studio 16 2019" -A Win32  -T "ClangCl"
+  \ -DCMAKE_CXX_COMPILER:FILEPATH="C:/Program Files/LLVM/bin/clang-cl.exe"
+  \ -DCMAKE_C_COMPILER:FILEPATH="C:/Program Files/LLVM/bin/clang-cl.exe"
+  \ -DCMAKE_TOOLCHAIN_FILE="C:/vcpkg/scripts/buildsystems/vcpkg.cmake"
+  \ -DCMAKE_CONFIGURATION_TYPES="Debug"
 cmake --build . --config Debug --target Spatial.Sandbox
 ```
 Its too much to remember, so we may stick with the 21 century option with the nice UI abstraction.
-
-Just press `CTRL + SHIFT + P` and select `Cmake: Configure`. The first time you run the configure step will take some time, but if you configure everything properly, it will work. Now, `F5` key or `CTRL + SHIFT + P` with `Cmake: Build` and the build process will start. The first time always take ages, because conan will start building all external dependencies before proceed to build the actual engine.
