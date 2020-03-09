@@ -12,9 +12,6 @@ Now, install all these tools:
   > Make sure to make these options:
   >
   > ![LLVM Option](https://devblogs.microsoft.com/cppblog/wp-content/uploads/sites/9/2019/04/Clang-Compilers-for-Windows-Installer-Annotated.png)
-- [Visual Studio 2017 Community](https://my.visualstudio.com/Downloads?q=Visual%20Studio%20Community%202017)
-  > Yes, you'll need both 2019 and 2017 version to make it work. (Weird Window's things)
-  > - Install this [LLVM Toolchain extension](https://marketplace.visualstudio.com/items?itemName=LLVMExtensions.llvm-toolchain)
 - [Visual Studio Code](https://code.visualstudio.com/)
   > - Install the [C++ Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
   > - Install the [CMake Extension](https://marketplace.visualstudio.com/items?itemName=twxs.cmake)
@@ -33,16 +30,16 @@ arch_build=x86_64
 
 compiler=Visual Studio
 compiler.version=16
-compiler.toolset=LLVM
+compiler.toolset=ClangCL
 compiler.runtime=MTd
 compiler.cppstd=17
 
 build_type=Debug
 ```
 
-The `compiler.toolset=LLVM` is not a valid toolset option. To make it valid, we'll need to change the `settings.yml` file inside the `.conan` directory.
+The `compiler.toolset=ClangCL` is not a valid toolset option. To make it valid, we'll need to change the `settings.yml` file inside the `.conan` directory.
 
-![.conan\settings.yml](https://i.imgur.com/Spttram.png)
+![.conan\settings.yml](https://i.imgur.com/MoNiwmf.png)
 
 Make sure you have added the highlighted parts.
 
@@ -56,7 +53,6 @@ Now run the setup script:
 ```
 ./Scripts/SetupDependencies.sh
 ```
-Say `yes` when it asks you about the VCPKG and paste the executable file: `C:\vcpkg\vcpkg.exe`
 
 ### 3.3 Visual Studio Code
 We're not using Visual Studio as an IDE (just as build tool) because its cmake integration is still buggy when working with LLVM toolset, so you'll need to use Visual Studio Code as your IDE for debugging and building the Spatial Engine.
