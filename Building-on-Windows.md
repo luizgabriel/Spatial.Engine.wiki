@@ -89,7 +89,7 @@ We're not using Visual Studio as an IDE (just as build tool) because its cmake i
     "cmake.generator": "Visual Studio 16 2019",
     "cmake.configureArgs": [
         "-DCMAKE_BUILD_TYPE=Debug",
-        "-DCMAKE_TOOLCHAIN_FILE=\"C:/vcpkg/scripts/buildsystems/vcpkg.cmake\""
+        "-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake"
     ],
 }
 ```
