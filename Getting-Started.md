@@ -79,13 +79,13 @@ auto ui = UserInterfaceSystem{rendering, path{"fonts"} / "Roboto-Medium.ttf"};
 ```
 This system is responsible for configuring [ocornut/imgui](https://github.com/ocornut/imgui). An interesting library that we use to easily render graphical interfaces without using the components of the operating system. It depends directly on the Rendering System, so there is this explicit dependency on the object's constructor. In addition, in the constructor we inform that the default font is in `fonts/Roboto-Medium.ttf`. This path is relative to what is reported in the file system as the resource folder.
 
-## The User Systems
-Well, these are the main engine systems.  However, you don't have to be stuck with them.  You can replace them and / or add your own.  In codes, we created a simple system where we embed the visualization application code.  In it we can see a simple three-dimensional model with texture and material.
+## The User-Defined Systems
+Well, these are the main engine systems.  However, you don't have to be tied to them. You can add, replace or remove subsystems.  The `Sandbox` class is an example of an user-defined subsystem.
 ```
 auto sandbox = Sandbox{rendering};
 ```
 
-We'll explain how to create systems later. Now, let's focus on this line:
+We'll more explain about how to create subsystems later. Now, let's focus on this line:
 ```
 connect(app, &rendering, &input, &ui, &sandbox);
 ```
