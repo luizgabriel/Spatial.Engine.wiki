@@ -12,10 +12,13 @@ Now, install all these tools:
   > Make sure to mark these options:
   >
   > ![LLVM Option](https://devblogs.microsoft.com/cppblog/wp-content/uploads/sites/9/2019/04/Clang-Compilers-for-Windows-Installer-Annotated.png)
-- [Visual Studio 2017 Community](https://visualstudio.microsoft.com/pt-br/downloads/)
-  > Make sure to mark these options:
-  >
-  > ![LLVM Option](https://devblogs.microsoft.com/cppblog/wp-content/uploads/sites/9/2019/04/Clang-Compilers-for-Windows-Installer-Annotated.png)
+- [Visual Studio 2017 Community](https://my.visualstudio.com/Downloads?q=visual%20studio%202017%20community)
+  > Yes... You'll need both versions of visual studio because the ClangCL toolset is not working yet.
+- ![LLVM Toolset](https://marketplace.visualstudio.com/items?itemName=LLVMExtensions.llvm-toolchain)
+- [Visual Studio Code](https://code.visualstudio.com/)
+  > Install the [C++ Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
+  > Install the [CMake Extension](https://marketplace.visualstudio.com/items?itemName=twxs.cmake)
+  > Install the [CMake Tools Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
 
 ### 3.1 Configuring Conan
 
@@ -29,7 +32,7 @@ arch_build=x86_64
 
 compiler=Visual Studio
 compiler.version=16
-compiler.toolset=ClangCl
+compiler.toolset=LLVM
 compiler.runtime=MTd
 compiler.cppstd=17
 
@@ -44,7 +47,7 @@ CC=C:/PROGRA~1/LLVM/bin/clang-cl.exe
 CXX=C:/PROGRA~1/LLVM/bin/clang-cl.exe
 ```
 
-The `compiler.toolset=ClangCl` is not a valid toolset option. 
+The `compiler.toolset=LLVM` is not a valid toolset option. 
 To make it valid, we'll need to change the `settings.yml` file inside the `.conan` directory.
 
 ```yml
@@ -55,7 +58,7 @@ Visual Studio: &visual_studio
               v140, v140_xp, v140_clang_c2, LLVM-vs2012, LLVM-vs2012_xp,
               LLVM-vs2013, LLVM-vs2013_xp, LLVM-vs2014, LLVM-vs2014_xp,
               LLVM-vs2017, LLVM-vs2017_xp, v141, v141_xp, v141_clang_c2, v142, 
-              ClangCl] # <--- add this
+              ClangCl, LLVM] # <--- add this
     cppstd: [None, 14, 17, 20]
 ```
 Make sure you have added the highlighted parts.
@@ -71,50 +74,22 @@ Now run the setup script:
 ./Scripts/SetupDependencies.sh
 ```
 
-### 3.3 Visual Studio 2019
-Create a file `CMakeSettings.json` inside the project directory.
+### 3.4 Visual Studio Code
+
+We're not using Visual Studio as an IDE (just as build tool) because its cmake integration is still buggy when working with LLVM toolset, so you'll need to use Visual Studio Code as your IDE for debugging and building the Spatial Engine. If you installed all required extensions, you'll just need to set some cmake configuration options.
+
+`.vscode/settings.json`
 ```json
 {
-  "configurations": [
-    {
-      "name": "x64-Clang-Debug",
-      "generator": "Visual Studio 16 2019 Win64",
-      "configurationType": "Debug",
-      "buildRoot": "${projectDir}\\out\\build\\${name}",
-      "installRoot": "${projectDir}\\out\\install\\${name}",
-      "cmakeExecutable": "C:/Program Files/CMake/bin/cmake.exe",
-      "cmakeCommandArgs": "-T LLVM",
-      "buildCommandArgs": "\\v:minimal",
-      "ctestCommandArgs": "",
-      "inheritEnvironments": [],
-      "intelliSenseMode": "windows-clang-x64",
-      "variables": [
-        {
-          "name": "CMAKE_CXX_COMPILER",
-          "value": "C:/Program Files/LLVM/bin/clang-cl.exe",
-          "type": "FILEPATH"
-        },
-        {
-          "name": "CMAKE_C_COMPILER",
-          "value": "C:/Program Files/LLVM/bin/clang-cl.exe",
-          "type": "FILEPATH"
-        }
-      ]
-    }
-  ]
+    "cmake.buildDirectory": "${workspaceFolder}/out/build",
+    "cmake.installPrefix": "${workspaceFolder}/out/install",
+    "cmake.buildTask": true,
+    "cmake.toolset": "LLVM",
+    "cmake.platform": "x64",
+    "cmake.generator": "Visual Studio 16 2019",
+    "cmake.configureArgs": [
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCMAKE_TOOLCHAIN_FILE=\"C:/vcpkg/scripts/buildsystems/vcpkg.cmake\""
+    ],
 }
 ```
-Make sure these added paths make sense in your computer.
-
-All these options will hint Visual Studio to build the project with MSVC-like Clang, like if we're building in command line with:
-
-```sh
-mkdir -p out/build/x64-Clang-Debug
-cd out/build/x64-Clang-Debug
-cmake ../../../ -G "Visual Studio 16 2019" -A x64  -T "LLVM"
-  \ -DCMAKE_CXX_COMPILER:FILEPATH="C:/Program Files/LLVM/bin/clang-cl.exe"
-  \ -DCMAKE_C_COMPILER:FILEPATH="C:/Program Files/LLVM/bin/clang-cl.exe"
-  \ -DCMAKE_CONFIGURATION_TYPES="Debug"
-cmake --build . --config Debug --target Spatial.Sandbox
-```
-Its too much to remember, so we may stick with the 21 century option with the nice UI abstraction.
