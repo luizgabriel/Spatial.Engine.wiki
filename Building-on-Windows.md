@@ -12,6 +12,10 @@ Now, install all these tools:
   > Make sure to mark these options:
   >
   > ![LLVM Option](https://devblogs.microsoft.com/cppblog/wp-content/uploads/sites/9/2019/04/Clang-Compilers-for-Windows-Installer-Annotated.png)
+- [Visual Studio 2017 Community](https://visualstudio.microsoft.com/pt-br/downloads/)
+  > Make sure to mark these options:
+  >
+  > ![LLVM Option](https://devblogs.microsoft.com/cppblog/wp-content/uploads/sites/9/2019/04/Clang-Compilers-for-Windows-Installer-Annotated.png)
 
 ### 3.1 Configuring Conan
 
@@ -79,10 +83,10 @@ Create a file `CMakeSettings.json` inside the project directory.
       "buildRoot": "${projectDir}\\out\\build\\${name}",
       "installRoot": "${projectDir}\\out\\install\\${name}",
       "cmakeExecutable": "C:/Program Files/CMake/bin/cmake.exe",
-      "cmakeCommandArgs": "",
+      "cmakeCommandArgs": "-T LLVM",
       "buildCommandArgs": "\\v:minimal",
       "ctestCommandArgs": "",
-      "inheritEnvironments": [ "clang_cl_x64" ],
+      "inheritEnvironments": [],
       "intelliSenseMode": "windows-clang-x64",
       "variables": [
         {
@@ -102,13 +106,12 @@ Create a file `CMakeSettings.json` inside the project directory.
 ```
 Make sure these added paths make sense in your computer.
 
-
 All these options will hint Visual Studio to build the project with MSVC-like Clang, like if we're building in command line with:
 
 ```sh
 mkdir -p out/build/x64-Clang-Debug
 cd out/build/x64-Clang-Debug
-cmake ../../../ -G "Visual Studio 16 2019" -A x64  -T "ClangCl"
+cmake ../../../ -G "Visual Studio 16 2019" -A x64  -T "LLVM"
   \ -DCMAKE_CXX_COMPILER:FILEPATH="C:/Program Files/LLVM/bin/clang-cl.exe"
   \ -DCMAKE_C_COMPILER:FILEPATH="C:/Program Files/LLVM/bin/clang-cl.exe"
   \ -DCMAKE_CONFIGURATION_TYPES="Debug"
