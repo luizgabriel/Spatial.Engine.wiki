@@ -14,11 +14,12 @@ Now, install all these tools:
   > ![LLVM Option](https://devblogs.microsoft.com/cppblog/wp-content/uploads/sites/9/2019/04/Clang-Compilers-for-Windows-Installer-Annotated.png)
 - [Visual Studio 2017 Community](https://my.visualstudio.com/Downloads?q=visual%20studio%202017%20community)
   > Yes... You'll need both versions of visual studio because the ClangCL toolset is not working yet.
-- ![LLVM Toolset](https://marketplace.visualstudio.com/items?itemName=LLVMExtensions.llvm-toolchain)
+- [LLVM Toolset](https://marketplace.visualstudio.com/items?itemName=LLVMExtensions.llvm-toolchain)
 - [Visual Studio Code](https://code.visualstudio.com/)
-  > Install the [C++ Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
-  > Install the [CMake Extension](https://marketplace.visualstudio.com/items?itemName=twxs.cmake)
-  > Install the [CMake Tools Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
+  > - Install the [C++ Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
+  > - Install the [CMake Extension](https://marketplace.visualstudio.com/items?itemName=twxs.cmake)
+  > - Install the [CMake Tools Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
+- [VCPKG](https://github.com/microsoft/vcpkg)
 
 ### 3.1 Configuring Conan
 
@@ -83,7 +84,6 @@ We're not using Visual Studio as an IDE (just as build tool) because its cmake i
 {
     "cmake.buildDirectory": "${workspaceFolder}/out/build",
     "cmake.installPrefix": "${workspaceFolder}/out/install",
-    "cmake.buildTask": true,
     "cmake.toolset": "LLVM",
     "cmake.platform": "x64",
     "cmake.generator": "Visual Studio 16 2019",
