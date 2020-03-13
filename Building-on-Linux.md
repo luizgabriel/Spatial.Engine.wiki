@@ -39,7 +39,7 @@ cd SpatialEngine
 
 Now we need to configure our required dependencies
 ```sh
-sudo apt-get install libsdl2-dev mesa-common-dev libgl1-mesa-dev
+sudo apt-get install libpthread-stubs0-dev libsdl2-dev mesa-common-dev libgl1-mesa-dev
 ./Scripts/SetupDependencies.sh
 ```
 
