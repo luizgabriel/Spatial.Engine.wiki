@@ -58,3 +58,5 @@ Create a workspace settings inside the project folder:
     "cmake.installPrefix": "${workspaceFolder}/out/install"
 }
 ```
+
+Now, press `Ctrl + Shift + P` and type `CMake: Configure` then `CMake: Build`
