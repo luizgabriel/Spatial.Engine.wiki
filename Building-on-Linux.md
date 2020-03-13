@@ -1,0 +1,60 @@
+Cool, you're linux C++. Things are easier to configure here. First, install all necessary tools:
+```sh
+sudo apt-get install git clang-9
+sudo pip3 install conan
+```
+
+Install the latest version of cmake:
+[https://cmake.org/download/](https://cmake.org/download/)
+
+Configure Clang 9 as your default `C++` compiler:
+```sh
+sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/clang++-9 60
+sudo update-alternatives --config c++
+```
+
+Create a Clang profile on conan:
+
+`~\.conan\profiles\clang`
+```
+[settings]
+os=Linux
+os_build=Linux
+arch=x86_64
+arch_build=x86_64
+compiler=gcc
+compiler.version=9
+compiler.cppstd=17         
+build_type=Debug  
+[options]
+[build_requires]
+[env]
+```
+
+Now, clone the project:
+```sh
+git clone https://github.com/luizgabriel/Spatial.Engine.git
+cd SpatialEngine
+```
+
+Now we need to configure our required dependencies
+```sh
+sudo apt-get install libsdl2-dev mesa-common-dev libgl1-mesa-dev
+./Scripts/SetupDependencies.sh
+```
+
+Finally, open [Visual Studio Code](https://code.visualstudio.com/).
+Install these extensions:
+  - Install the [C++ Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
+  - Install the [CMake Extension](https://marketplace.visualstudio.com/items?itemName=twxs.cmake)
+  - Install the [CMake Tools Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
+
+Create a workspace settings inside the project folder:
+
+`.vscode/settings.yml`
+```json
+{
+    "cmake.buildDirectory": "${workspaceFolder}/out/build",
+    "cmake.installPrefix": "${workspaceFolder}/out/install"
+}
+```
