@@ -1,10 +1,10 @@
-Cool, you're linux C++. Things are easier to configure here. First, install all necessary tools:
+Cool, you're using Linux. Things are easier to configure here. First, install all necessary tools:
 ```sh
 sudo apt-get install git clang-9
 sudo pip3 install conan
 ```
 
-Install the latest version of cmake:
+Install the latest version of cmake (version 3.15 is the current required minimum):
 [https://cmake.org/download/](https://cmake.org/download/)
 
 Configure Clang 9 as your default `C++` compiler:
