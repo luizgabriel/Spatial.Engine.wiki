@@ -1,8 +1,10 @@
+## Building (Linux)
+
 Cool, you're using Linux. Things are easier to configure here. First, install all necessary tools:
 
-## Setting Up
+### Setting up the Workspace
 
-Install the latest version of cmake (version 3.15 is the current required minimum):
+Install the latest version of Cmake (version 3.15 is the current required minimum):
 [https://cmake.org/download/](https://cmake.org/download/)
 
 Now, clone the project:
@@ -42,7 +44,7 @@ build_type=Debug
 [env]
 ```
 
-## Build (from command line)
+### Building (from command line)
 
 ```
 mkdir -p out/build
@@ -51,7 +53,7 @@ cmake ../.. -G "Ninja" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=../instal
 cmake --build . --target all
 ```
 
-## Building (with Visual Studio Code)
+### Building (with Visual Studio Code)
 
 Finally, open [Visual Studio Code](https://code.visualstudio.com/).
 Install these extensions:
