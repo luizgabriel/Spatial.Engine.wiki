@@ -67,7 +67,7 @@ cd SpatialEngine
 Now run the setup script:
 ```sh
 python ./Scripts/setup_dependencies.py
-C:/vcpkg/vcpkg.exe install sdl2
+C://vcpkg/vcpkg.exe install sdl2
 ```
 
 ### Building (from command line)
