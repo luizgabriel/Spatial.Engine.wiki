@@ -1,5 +1,3 @@
-## Building (Windows)
-
 The Windows OS doesn't like to help C++ developers. The process is easier when building on MacOS or Linux, but if you're still using Windows, you'll have to pay the price. The major problem is that the filament engine requires to be build with the LLVM Clang compiler, so we cannot simply use GCC with MinGW or Visual Studio with all default configurations. So we'll have to install some heavy tools in your computer and tweak some configuration options to make it work.
 
 First of all. Make sure your graphics card supports OpenGL 4.1+. If not, buy another one.
