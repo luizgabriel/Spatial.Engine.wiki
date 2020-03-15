@@ -42,6 +42,7 @@ build_type=Debug
 [options]
 [build_requires]
 [env]
+CONAN_CMAKE_GENERATOR=Ninja
 ```
 
 ### Building (from command line)
