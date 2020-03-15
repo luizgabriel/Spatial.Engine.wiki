@@ -1,13 +1,23 @@
 Cool, you're using Linux. Things are easier to configure here. First, install all necessary tools:
-```sh
-sudo apt-get install git clang-9
-sudo pip3 install conan
-```
+
+## Setting Up
 
 Install the latest version of cmake (version 3.15 is the current required minimum):
 [https://cmake.org/download/](https://cmake.org/download/)
 
-Configure Clang 9 as your default `C++` compiler:
+Now, clone the project:
+```sh
+git clone https://github.com/luizgabriel/Spatial.Engine.git
+cd SpatialEngine
+```
+
+Now we need to configure our required dependencies
+```sh
+python3 ./Scripts/setup_dependencies.py
+sudo apt-get install clang-9 libsdl2-dev libc++-9-dev ninja-build libxi-dev
+```
+
+(Optionally) Configure Clang 9 as your default `C++` compiler:
 ```sh
 sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/clang++-9 60
 sudo update-alternatives --config c++
@@ -32,17 +42,16 @@ build_type=Debug
 [env]
 ```
 
-Now, clone the project:
-```sh
-git clone https://github.com/luizgabriel/Spatial.Engine.git
-cd SpatialEngine
+## Build (from command line)
+
+```
+mkdir -p out/build
+cd out/build
+cmake ../.. -G "Ninja" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=../install/
+cmake --build . --target all
 ```
 
-Now we need to configure our required dependencies
-```sh
-sudo apt-get install libpthread-stubs0-dev libsdl2-dev mesa-common-dev libgl1-mesa-dev
-./Scripts/SetupDependencies.sh
-```
+## Building (with Visual Studio Code)
 
 Finally, open [Visual Studio Code](https://code.visualstudio.com/).
 Install these extensions:
@@ -55,6 +64,7 @@ Create a workspace settings inside the project folder:
 `.vscode/settings.yml`
 ```json
 {
+    "cmake.generator": "Ninja",
     "cmake.buildDirectory": "${workspaceFolder}/out/build",
     "cmake.installPrefix": "${workspaceFolder}/out/install"
 }
