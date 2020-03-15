@@ -19,8 +19,10 @@ sudo apt-get install clang-9 libsdl2-dev libc++-9-dev ninja-build libxi-dev
 
 (Optionally) Configure Clang 9 as your default `C++` compiler:
 ```sh
-sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/clang++-9 60
-sudo update-alternatives --config c++
+update-alternatives --install /usr/bin/clang clang /usr/bin/clang-7 100
+update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-7 100
+update-alternatives --install /usr/bin/cc cc /usr/bin/clang 100
+update-alternatives --install /usr/bin/c++ c++ /usr/bin/clang++ 100
 ```
 
 Create a Clang profile on conan:
