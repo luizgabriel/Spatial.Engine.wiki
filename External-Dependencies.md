@@ -18,4 +18,4 @@ The supported backends are the same that the filament engine supports, so I'll j
 - Vulkan 1.0 for Android, Linux, macOS, and Windows
 - WebGL 2.0 for all platforms
 
-The only platform that I succeeded testing was the desktop one (Mac and Windows) with OpenGL 4.1+. So feel free to try to compile the engine to other supported ones.
+The only platform that I succeeded testing was the desktop ones (Linux, Windows and MacOS) with OpenGL 4.1+. So feel free to try to compile the engine to other supported ones.
