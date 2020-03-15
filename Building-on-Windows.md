@@ -15,10 +15,6 @@ Now, install all these tools:
 - [Visual Studio 2017 Community](https://my.visualstudio.com/Downloads?q=visual%20studio%202017%20community)
   > Yes... You'll need both versions of visual studio because the ClangCL toolset is not working yet.
 - [LLVM Toolset](https://marketplace.visualstudio.com/items?itemName=LLVMExtensions.llvm-toolchain)
-- [Visual Studio Code](https://code.visualstudio.com/)
-  > - Install the [C++ Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
-  > - Install the [CMake Extension](https://marketplace.visualstudio.com/items?itemName=twxs.cmake)
-  > - Install the [CMake Tools Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
 - [VCPKG](https://github.com/microsoft/vcpkg)
 
 ### 3.1 Configuring Conan
@@ -37,7 +33,7 @@ compiler.toolset=LLVM
 compiler.runtime=MTd
 compiler.cppstd=17
 
-build_type=Release
+build_type=Debug
 
 [options]
 
@@ -71,11 +67,27 @@ git clone https://github.com/luizgabriel/Spatial.Engine.git SpatialEngine
 cd SpatialEngine
 ```
 Now run the setup script:
-```
-./Scripts/SetupDependencies.sh
+```sh
+python ./Scripts/setup_dependencies.py
+C:/vcpkg/vcpkg.exe install sdl2
 ```
 
-### 3.4 Visual Studio Code
+### Building (from command line)
+```sh
+mkdir -p out/build && cd out/build
+cmake ../.. -G "Visual Studio 16 2019" -A x64 -T LLVM \
+    -DCMAKE_INSTALL_PREFIX=../install \
+    -DCMAKE_BUILD_TYPE=Debug \
+    -DCMAKE_TOOLCHAIN_FILE=C://vcpkg/scripts/buildsystems/vcpkg.cmake
+cmake --build . --target all
+```
+
+### Building (with Visual Studio Code)
+
+- [Visual Studio Code](https://code.visualstudio.com/)
+  > - Install the [C++ Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
+  > - Install the [CMake Extension](https://marketplace.visualstudio.com/items?itemName=twxs.cmake)
+  > - Install the [CMake Tools Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
 
 We're not using Visual Studio as an IDE (just as build tool) because its cmake integration is still buggy when working with LLVM toolset, so you'll need to use Visual Studio Code as your IDE for debugging and building the Spatial Engine. If you installed all required extensions, you'll just need to set some cmake configuration options.
 
