@@ -1,5 +1,3 @@
-## Building (Linux)
-
 Cool, you're using Linux. Things are easier to configure here. First, install all necessary tools:
 
 ### Setting up the Workspace
