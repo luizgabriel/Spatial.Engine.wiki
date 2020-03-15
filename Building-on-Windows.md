@@ -1,4 +1,4 @@
-## 3. Building (Windows)
+## Building (Windows)
 
 The Windows OS doesn't like to help C++ developers. The process is easier when building on MacOS or Linux, but if you're still using Windows, you'll have to pay the price. The major problem is that the filament engine requires to be build with the LLVM Clang compiler, so we cannot simply use GCC with MinGW or Visual Studio with all default configurations. So we'll have to install some heavy tools in your computer and tweak some configuration options to make it work.
 
@@ -17,7 +17,7 @@ Now, install all these tools:
 - [LLVM Toolset](https://marketplace.visualstudio.com/items?itemName=LLVMExtensions.llvm-toolchain)
 - [VCPKG](https://github.com/microsoft/vcpkg)
 
-### 3.1 Configuring Conan
+### Configuring Conan
 
 By default, Conan will look for a MinGW installation looking for GCC, and that's not what we want. So we'll need to creating a new conan profile defining all the configuration we want. So, find the profiles folder in `C:\\Users\%USERNAME%\.conan\profiles` and create a file called `clang` (without extension) and put this:
 ```
@@ -60,7 +60,7 @@ Visual Studio: &visual_studio
 ```
 Make sure you have added the highlighted parts.
 
-### 3.2 Setting up the Workspace
+### Setting up the Workspace
 First clone the project:
 ```sh
 git clone https://github.com/luizgabriel/Spatial.Engine.git SpatialEngine
