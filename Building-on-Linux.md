@@ -25,6 +25,7 @@ arch_build=x86_64
 compiler=clang
 compiler.version=9
 compiler.cppstd=17
+compiler.libcxx=libstdc++11
 build_type=Debug  
 [options]
 [build_requires]
