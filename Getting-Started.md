@@ -44,7 +44,7 @@ This way, whenever we read a file, it will be relative to that directory. In thi
 ```cpp
 auto app = Application{};
 ```
-In this line we start the application. Here nothing special happens yet, because an application is a cart without wheels until we connect its subsystems to it. The application's function is to organize the main loop.
+In this line we start the application. Here nothing special happens yet, because an application is a cart without wheels until we connect its subsystems to it. The application is responsible of organizing the main loop.
 
 ## The Main Window
 The application will configure the necessary context for the creation of a window where we will start the graphics systems.
