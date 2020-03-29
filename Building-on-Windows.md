@@ -13,7 +13,6 @@ Now, install all these tools:
 - [Visual Studio 2017 Community](https://my.visualstudio.com/Downloads?q=visual%20studio%202017%20community)
   > Yes... You'll need both versions of visual studio because the ClangCL toolset is not working yet.
 - [LLVM Toolset](https://marketplace.visualstudio.com/items?itemName=LLVMExtensions.llvm-toolchain)
-- [VCPKG](https://github.com/microsoft/vcpkg)
 
 ### Configuring Conan
 
@@ -29,7 +28,14 @@ compiler=Visual Studio
 compiler.version=16
 compiler.toolset=LLVM
 compiler.runtime=MTd
-compiler.cppstd=17
+
+sdl2:compiler=Visual Studio
+sdl2:compiler.version=16
+sdl2:compiler.toolset=v140
+
+libiconv:compiler=Visual Studio
+libiconv:compiler.version=16
+libiconv:compiler.toolset=v140
 
 build_type=Debug
 
@@ -38,8 +44,6 @@ build_type=Debug
 [build_requires]
 
 [env]
-CC=C:/PROGRA~1/LLVM/bin/clang-cl.exe
-CXX=C:/PROGRA~1/LLVM/bin/clang-cl.exe
 ```
 
 The `compiler.toolset=LLVM` is not a valid toolset option. 
@@ -66,8 +70,7 @@ cd SpatialEngine
 ```
 Now run the setup script:
 ```sh
-python ./Scripts/setup_dependencies.py
-C://vcpkg/vcpkg.exe install sdl2
+python ./Scripts/SetupDependencies.py
 ```
 
 ### Building (from command line)
@@ -76,7 +79,6 @@ mkdir -p out/build && cd out/build
 cmake ../.. -G "Visual Studio 16 2019" -A x64 -T LLVM \
     -DCMAKE_INSTALL_PREFIX=../install \
     -DCMAKE_BUILD_TYPE=Debug \
-    -DCMAKE_TOOLCHAIN_FILE=C://vcpkg/scripts/buildsystems/vcpkg.cmake
 cmake --build . --target all
 ```
 
@@ -98,8 +100,7 @@ We're not using Visual Studio as an IDE (just as build tool) because its cmake i
     "cmake.platform": "x64",
     "cmake.generator": "Visual Studio 16 2019",
     "cmake.configureArgs": [
-        "-DCMAKE_BUILD_TYPE=Debug",
-        "-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake"
+        "-DCMAKE_BUILD_TYPE=Debug"
     ],
 }
 ```
