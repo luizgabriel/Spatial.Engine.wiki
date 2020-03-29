@@ -14,7 +14,7 @@ cd SpatialEngine
 Now we need to configure our required dependencies
 ```sh
 python3 ./Scripts/setup_dependencies.py
-sudo apt-get install clang-9 libc++abi-dev ninja-build libsdl2-dev libxi-dev mesa-common-dev libgl1-mesa-dev
+sudo apt-get install clang-9 libc++abi-dev ninja-build libxi-dev mesa-common-dev libgl1-mesa-dev
 ```
 
 (Optionally) Configure Clang 9 as your default `C++` compiler:
@@ -37,7 +37,7 @@ arch_build=x86_64
 compiler=clang
 compiler.version=9
 compiler.cppstd=17
-compiler.libcxx=libstdc++11
+compiler.libcxx=libstdc++
 build_type=Debug  
 [options]
 [build_requires]
