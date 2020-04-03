@@ -2,7 +2,7 @@ Cool, you're using Linux. Things are easier to configure here. First, install al
 
 ### Setting up the Workspace
 
-Install the latest version of Cmake (version 3.15 is the current required minimum):
+Install the *latest* version of Cmake:
 [https://cmake.org/download/](https://cmake.org/download/)
 
 Now, clone the project:
