@@ -5,7 +5,7 @@ Now, install all these tools:
 - [CMake](https://cmake.org/download/)
 - [Conan](https://conan.io/downloads.html)
 - [LLVM](https://github.com/llvm/llvm-project/releases/)
-  > Scroll down until you see LLVM-9.0.***-win64.exe**
+  > Scroll down until you see LLVM-10.0.***-win64.exe**
 - [Visual Studio 2019 Community](https://visualstudio.microsoft.com/pt-br/downloads/)
   > Enable these options:
   > - Clang Compiler for Windows
