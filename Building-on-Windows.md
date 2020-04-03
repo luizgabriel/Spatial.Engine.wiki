@@ -75,7 +75,7 @@ python ./Scripts/SetupDependencies.py
 mkdir -p out/build && cd out/build
 cmake ../.. -G "Visual Studio 16 2019" -A x64 -T ClangCl \
     -DCMAKE_INSTALL_PREFIX=../install \
-    -DCMAKE_BUILD_TYPE=Debug \
+    -DCMAKE_BUILD_TYPE=Debug
 cmake --build . --target all
 ```
 
