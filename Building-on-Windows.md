@@ -93,7 +93,7 @@ We're not using Visual Studio as an IDE (just as build tool) because its cmake i
 {
     "cmake.buildDirectory": "${workspaceFolder}/out/build",
     "cmake.installPrefix": "${workspaceFolder}/out/install",
-    "cmake.generator": "Visual Studio 16 2019"
+    "cmake.generator": "Visual Studio 16 2019",
     "cmake.toolset": "ClangCl",
     "cmake.platform": "x64",
     "cmake.configureArgs": [
