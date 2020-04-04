@@ -13,16 +13,8 @@ cd SpatialEngine
 
 Now we need to configure our required dependencies
 ```sh
-sudo apt-get install clang-9 libc++abi-dev ninja-build libxi-dev mesa-common-dev libgl1-mesa-dev
+sudo apt-get install clang-9 libc++-9-dev libc++abi-9-dev ninja-build libxi-dev mesa-common-dev libgl1-mesa-dev
 python ./Scripts/SetupDependencies.py
-```
-
-(Optionally) Configure Clang 9 as your default `C++` compiler:
-```sh
-update-alternatives --install /usr/bin/clang clang /usr/bin/clang-7 100
-update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-7 100
-update-alternatives --install /usr/bin/cc cc /usr/bin/clang 100
-update-alternatives --install /usr/bin/c++ c++ /usr/bin/clang++ 100
 ```
 
 Create a Clang profile on conan:
@@ -37,11 +29,14 @@ arch_build=x86_64
 compiler=clang
 compiler.version=9
 compiler.cppstd=17
-compiler.libcxx=libstdc++
+compiler.libcxx=libstdc++11
 build_type=Debug  
 [options]
 [build_requires]
 [env]
+CC=clang
+CXX=clang++
+CONAN_CMAKE_POSITION_INDEPENDENT_CODE=ON
 CONAN_CMAKE_GENERATOR=Ninja
 ```
 
