@@ -13,7 +13,8 @@ cd SpatialEngine
 
 Now we need to configure our required dependencies
 ```sh
-sudo apt-get install build-essential clang libc++-dev libc++abi-dev ninja-build libxi-dev mesa-common-dev libgl1-mesa-dev
+sudo apt-get install ninja-build clang-9 libc++-9-dev libc++abi-9-dev
+sudo apt-get install mesa-common-dev libxi-dev libxxf86vm-dev
 python ./Scripts/SetupDependencies.py
 ```
 
