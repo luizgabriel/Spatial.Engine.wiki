@@ -12,20 +12,17 @@ You can take a look at the `Spatial.Core` folder to understand how the darker de
 
 If you open the file `Spatial.Sandbox\src\main.cpp`, you will see the starting point of the executable.
 ```cpp
-int main(int arc, char *argv[])
 {
-    auto binaryPath = path{argv[0]}.parent_path();
-    Asset::init(binaryPath.parent_path() / "assets");
+    const auto binaryPath = path{argv[0]}.parent_path();
+    Asset::init(binaryPath / "assets");
 
     auto app = Application{};
     auto window = app.getWindowContext().createWindow(1280, 720, "Spatial Engine");
-    auto rendering = RenderingSystem{std::move(window)};
-    auto input = InputSystem{};
-    auto ui = UserInterfaceSystem{rendering, path{"fonts"} / "Roboto-Medium.ttf"};
-    auto sandbox = Sandbox{rendering};
-
-    connect(app, &rendering, &input, &ui, &sandbox);
-
+    auto rendering = SubSystem<RenderingSystem>{app, std::move(window)};
+    auto input = SubSystem<InputSystem>{app};
+    auto ui = SubSystem<UserInterfaceSystem>{app, rendering.get(), path{"fonts"} / "Roboto-Medium.ttf"};
+    auto sandbox = SubSystem<Sandbox>{app, rendering.get()};
+	
     return app.run();
 }
 ```
