@@ -34,9 +34,9 @@ auto mySys = System<MySubSystem>{app};
 ```
 When `mySys` goes out of scope, it disconnects from the application routine.
 
-# Window\'s Events
+# Window Events
 
-There is a slightly different approach for the window's events.
+There is a slightly different approach for the window events.
 
 ```cpp
 #include <spatial/common/EventQueue.h>
