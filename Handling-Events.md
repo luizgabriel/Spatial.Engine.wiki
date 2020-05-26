@@ -1,6 +1,6 @@
 # The Event Queue
 
-The application owns the main event queue. When we connect our subsystems to the application routine, we're able to be notified of any event. These events can be input ones, like: mouse-movement, mouse-scroll, key-press, window-resize; or game loop events, like: frame-start, frame-update, frame-end, draw-ui.
+The application owns the main event queue. When we connect our subsystems to the application routine, we're able to be notified of any event. These events can be input ones, like: mouse-movement, mouse-scroll, key-press, window-resize; or game loop events, like: frame-start, frame-update, frame-end, draw-ui. This event queue pattern is a nice decoupling way of communicating between subsystems and some resource events.
 
 # Game Loop Events
 
