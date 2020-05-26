@@ -1,6 +1,6 @@
-# The Event Bus
+# The Event Queue
 
-The application owns the main event bus. When we connect our subsystems to the application routine, we're able to be notified of any event. These events can be input ones, like: mouse-movement, mouse-scroll, key-press, window-resize; or gameloop events, like: frame-start, frame-update, frame-end, draw-ui.
+The application owns the main event queue. When we connect our subsystems to the application routine, we're able to be notified of any event. These events can be input ones, like: mouse-movement, mouse-scroll, key-press, window-resize; or game loop events, like: frame-start, frame-update, frame-end, draw-ui.
 
 # Game Loop Events
 
@@ -34,3 +34,34 @@ auto mySys = System<MySubSystem>{app};
 ```
 When `mySys` goes out of scope, it disconnects from the application routine.
 
+# Window\'s Events
+
+There is a slightly different approach for the window's events.
+
+```cpp
+#include <spatial/common/EventQueue.h>
+#include <spatial/desktop/PlatformEvent.h>
+using namespace spatial;
+
+struct MySubSystem
+{
+    void attach(EventQueue& ebus)
+    {
+        ebus.connect<WindowResizedEvent>(this);
+    }
+
+    void detach(EventQueue& ebus)
+    {
+        ebus.disconnect<WindowResizedEvent>(this);
+    }
+
+    // Called every time the window is resized
+    void onEvent(const WindowResizedEvent& event);
+}
+```
+
+First, you will need to define an attach and detach functions. In the attach method you receive a reference to the event bus of the application. So you need to call the connect function to register the intention to receive event calls on `onEvent(const T&)` method. In the detach function you do the opposite action.
+
+You can check the definition of all possible events in the [spatial/desktop/PlatformEvent.h](https://github.com/luizgabriel/Spatial.Engine/blob/master/Spatial.Core/include/spatial/desktop/PlatformEvent.h) header file. The name of the event structs are self documenting.
+
+There's an easier approach for handling mouse and keyboard input which we'll cover in the next topic.
