@@ -33,7 +33,7 @@ Asset::init(path{argv[0]}.parent_path() / "assets");
 ```
 This way, whenever we read a file, it will be relative to that directory. In this case, when the project is compiled it goes to a folder called `assets/` next to the executable folder. This should be the first command to execute to ensure that all necessary files are read correctly.
 
-## Reading Configuration File
+## Reading Configuration Files
 You can read configuration files with the readConfigFile() function. We use this file to define the window properties and ui options.
 ```cpp
 const auto config = readConfigFile("config/application.toml");
