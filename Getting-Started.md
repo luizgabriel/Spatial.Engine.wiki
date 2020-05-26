@@ -23,7 +23,7 @@ int main(int argc, char* argv[])
 	});
 }
 ```
-###### See also [Spatial.Sandbox/src/main.cpp#L21](https://github.com/luizgabriel/Spatial.Engine/blob/8ad5aeae31144f9422a5f5df08901ecf10edf9cb/Spatial.Sandbox/src/main.cpp#L8)
+###### See also [Spatial.Sandbox/src/main.cpp#L13](https://github.com/luizgabriel/Spatial.Engine/blob/master/Spatial.Sandbox/src/main.cpp#L13)
 
 ## The File System
 Well, let's understand step by step how it all happens.
