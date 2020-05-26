@@ -24,6 +24,9 @@ struct MySubSystem
     // Called every frame, after onFrameUpdate(). 
     // Note there is no `delta` param.
     void onFrameEnd();
+
+    // Used for drawing debug user interface
+    void onDrawGui();
 };
 
 ```
