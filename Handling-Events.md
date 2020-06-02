@@ -48,23 +48,13 @@ using namespace spatial;
 
 struct MySubSystem
 {
-    void attach(EventQueue& ebus)
-    {
-        ebus.connect<WindowResizedEvent>(this);
-    }
-
-    void detach(EventQueue& ebus)
-    {
-        ebus.disconnect<WindowResizedEvent>(this);
-    }
-
     // Called every time the window is resized
     void onEvent(const WindowResizedEvent& event);
+
+    // Called every time the mouse is moved
+    void onEvent(const MouseMovedEvent& event);
 }
 ```
 
-First, you will need to define an attach and detach functions. In the attach method you receive a reference to the event bus of the application. So you need to call the connect function to register the intention to receive event calls on `onEvent(const T&)` method. In the detach function you do the opposite action.
-
-You can check the definition of all possible events in the [spatial/desktop/PlatformEvent.h](https://github.com/luizgabriel/Spatial.Engine/blob/master/Spatial.Core/include/spatial/desktop/PlatformEvent.h) header file. The name of the event structs are self documenting.
-
-There's an easier approach for handling mouse and keyboard input which we'll cover in the next topic.
+You just need to define `onEvent(const T&)` member function which T is the Event type.
+There's a more common approach for handling mouse and keyboard input which we'll cover in the next topic.
