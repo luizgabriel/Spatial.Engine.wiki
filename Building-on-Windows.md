@@ -33,7 +33,7 @@ cd SpatialEngine
 ```
 Now run the setup script:
 ```sh
-python ./Scripts/SetupDependencies.py
+python ./setup.py
 ```
 
 ### Building (from command line)

@@ -60,9 +60,11 @@ disconnect(app, sandbox);
 If you don't want to modify or overwrite the default subsystems of the engine, the setup function is the fastest way to configure all basic subsystems. It initializes the Rendering System, the Input System, the User Interface System and creates the main window. You can access a reference to all these subsystems with the `services` variable.
 ```cpp
 setup(config, [](auto& app, auto& services) {
+	//
 	// Your subsystems
+	//
 
-        // Starts the main loop
+	// Starts the main loop
 	return app.run();
 });
 ```

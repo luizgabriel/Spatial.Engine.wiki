@@ -11,42 +11,25 @@ git clone https://github.com/luizgabriel/Spatial.Engine.git
 cd SpatialEngine
 ```
 
-Now we need to configure our required dependencies
+Now we need to configure our required dependencies:
 ```sh
-sudo apt-get install ninja-build clang-9 libc++-9-dev libc++abi-9-dev
-sudo apt-get install mesa-common-dev libxi-dev libxxf86vm-dev
-python ./Scripts/SetupDependencies.py
-```
+# Install some build dependencies
+sudo apt-get install ninja-build build-essentials mesa-common-dev libxi-dev libxxf86vm-dev 
 
-Create a Clang profile on conan:
+# Install conan
+pip install conan 
 
-`~\.conan\profiles\clang`
-```
-[settings]
-os=Linux
-os_build=Linux
-arch=x86_64
-arch_build=x86_64
-compiler=clang
-compiler.version=9
-compiler.cppstd=17
-compiler.libcxx=libc++
-build_type=Debug  
-[options]
-[build_requires]
-[env]
-CC=clang
-CXX=clang++
-CONAN_CMAKE_POSITION_INDEPENDENT_CODE=ON
-CONAN_CMAKE_GENERATOR=Ninja
+# Run the project setup script
+python ./setup.py
 ```
 
 ### Building (from command line)
 
-```
-mkdir -p out/build
-cd out/build
-cmake ../.. -G "Ninja" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=../install/
+```sh
+mkdir -p out/build && cd out/build
+cmake ../.. -G "CodeBlocks - Unix Makefiles" \
+    -DCMAKE_INSTALL_PREFIX=../install \
+    -DCMAKE_BUILD_TYPE=Debug
 cmake --build . --target all
 ```
 

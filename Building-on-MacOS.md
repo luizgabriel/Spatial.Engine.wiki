@@ -13,9 +13,10 @@ First clone the project:
 git clone https://github.com/luizgabriel/Spatial.Engine.git SpatialEngine
 cd SpatialEngine
 ```
+
 Now run the setup script:
 ```sh
-python ./Scripts/SetupDependencies.py
+python ./setup.py
 ```
 
 ### Building (from command line)
