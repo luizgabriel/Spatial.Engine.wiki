@@ -52,8 +52,6 @@ cmake --build . --target ALL_BUILD
   > - Install the [CMake Extension](https://marketplace.visualstudio.com/items?itemName=twxs.cmake)
   > - Install the [CMake Tools Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
 
-We're not using Visual Studio as an IDE (just as build tool) because its cmake integration is still buggy when working with LLVM toolset, so you'll need to use Visual Studio Code as your IDE for debugging and building the Spatial Engine. If you installed all required extensions, you'll just need to set some cmake configuration options.
-
 `.vscode/settings.json`
 ```json
 {
