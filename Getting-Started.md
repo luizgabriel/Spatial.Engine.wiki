@@ -5,12 +5,13 @@ The project is separated in two main folders:
 Spatial.Engine
 │   README.md
 └── Spatial.Core (Contains everything the engine offers for you)
-└── Spatial.Sandbox (A sandbox for you to play with the engine)
+└── Spatial.Editor (The engine scene editor built with all the Core tools)
+└── Spatial.Res (A C++ code generator for embedding resource files inside the Spatial.Editor binary)
 ```
 
-You can take a look at the `Spatial.Core` folder to understand how the darker details have been implemented. But for now we will understand how `Spatial.Sandbox` makes use of the engine's features.
+You can take a look at the `Spatial.Core` folder to understand how the darker details have been implemented. But for now we will understand how `Spatial.Editor` makes use of the engine's features.
 
-If you open the file `Spatial.Sandbox\src\main.cpp`, you will see the starting point of the executable.
+If you open the file `Spatial.Editor\src\main.cpp`, you will see the starting point of the executable.
 ```cpp
 int main(int argc, char* argv[])
 {
