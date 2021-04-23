@@ -3,8 +3,6 @@ Now, install all these tools:
 - [CMake](https://cmake.org/download/)
 - [Conan](https://conan.io/downloads.html)
 - [Visual Studio 2019 Community](https://visualstudio.microsoft.com/pt-br/downloads/)
-  > Enable these options:
-  > - MSVC v140
 ### Configuring Conan
 
 The SDL2 only builds with v140 toolset, so update your conan profile with:
@@ -18,11 +16,6 @@ arch_build=x86_64
 compiler=Visual Studio
 compiler.version=16
 compiler.runtime=MTd
-
-sdl2:compiler=Visual Studio
-sdl2:compiler.version=16
-sdl2:compiler.toolset=v140
-sdl2:compiler.runtime=MTd
 ```
 
 ### Setting up the Workspace
