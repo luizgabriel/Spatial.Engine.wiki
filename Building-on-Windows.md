@@ -5,7 +5,7 @@ Now, install all these tools:
 - [Visual Studio 2019 Community](https://visualstudio.microsoft.com/pt-br/downloads/)
 ### Configuring Conan
 
-The SDL2 only builds with v140 toolset, so update your conan profile with:
+This is the conan profile i'm using to compile on windows (`~/.conan/profiles/default`):
 ```
 [settings]
 os=Windows
