@@ -80,7 +80,7 @@ auto desktopContext = desktop::PlatformContext{};
 auto window = desktopContext.createWindow(config.windowWidth, config.windowHeight, config.windowTitle);
 ```
 
-## The Rendering Engine
+## The Rendering System
 This is the subsystem which wraps the usage of the [Filament Library](https://github.com/google/filament). The rendering engine depends on the window to create the OpenGL Context, initialize buffers, etc.
 
 ```cpp
@@ -94,7 +94,7 @@ auto rendering = RenderingSystem{fl::backend::Backend::OPENGL, window.getNativeH
 The `window.getNativeHandle()` method needs to return the native window handle (HWND on Windows, X11 Window for Unix and NSView for MacOS)
 
 
-## The Input Engine
+## The Input System
 ```cpp
 auto input = desktop::InputSystem{window};
 ```
@@ -125,7 +125,7 @@ Here where the editor logic lives and dies. You can create your own systems too 
 auto editor = editor::SceneEditorSystem{rendering.getEngine(), window, input.getState()};
 ```
 
-Can you see that the editor depends on the _engine_, the instantiated _window_ and the _input state_? Clear dependencies make things more readable and I personally like it. It need the engine to create renderables, light, scenes and etc. It needs the window class for calling `warpMouse` commands (this may change in the future). And also it needs to read the input state for performing some actions based on your input and mouse at runtime.
+Can you see that the editor depends on the _engine_, the instantiated _window_ and the _input state_? Clear dependencies make things more readable and I personally like it. It needs the engine to create renderables, light, scenes and etc. It needs the window class for calling `warpMouse` commands (this may change in the future). And also it needs to read the input state for performing some actions based on your input and mouse at runtime.
 
 ## Linking all together
 
