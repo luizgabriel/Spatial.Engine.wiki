@@ -33,9 +33,9 @@ struct MySubSystem
 
 To instantiate and connect the subsystem
 ```cpp
-auto mySys = System<MySubSystem>{app};
+auto mySys = MySubSystem{};
+app >> mySys;
 ```
-When `mySys` goes out of scope, it disconnects from the application routine.
 
 # Window Events
 
