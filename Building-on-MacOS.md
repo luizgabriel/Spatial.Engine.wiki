@@ -25,5 +25,5 @@ mkdir -p out/build && cd out/build
 cmake ../.. -G "CodeBlocks - Unix Makefiles" \
     -DCMAKE_INSTALL_PREFIX=../install \
     -DCMAKE_BUILD_TYPE=Debug
-cmake --build . --target ALL_BUILD
+cmake --build . --target all
 ```
