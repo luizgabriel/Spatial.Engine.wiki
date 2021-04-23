@@ -8,4 +8,4 @@ So, if you REALLY want to make a game, go straight away with those engines. But,
 Building a game engine is hard and the necessary skill are completely different from creating a game.
 The Spatial Engine stills pretty simple and also really far from complete, but it already do some neat things.
 
-Next: [Getting Started](/Getting Started.md]
+Next: [Getting Started](/Getting Started.md)
