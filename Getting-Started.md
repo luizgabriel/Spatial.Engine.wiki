@@ -15,57 +15,141 @@ If you open the file `Spatial.Editor\src\main.cpp`, you will see the starting po
 ```cpp
 int main(int argc, char* argv[])
 {
-	Asset::init(path{argv[0]}.parent_path() / "assets");
-	const auto config = readConfigFile("config/application.toml");
+	const auto args = argh::parser(argc, argv, argh::parser::PREFER_PARAM_FOR_UNREG_OPTION);
+	const auto executablePath = fs::path{args[0]}.parent_path();
 
-	return setup(config, [](auto& app, auto& services) {
-		auto sandbox = System<Sandbox>{app, services.rendering};
-		return app.run();
-	});
+	auto config = SetupConfig{"Spatial Engine | Editor", 1280, 720};
+	args({"-w", "--width"}) >> config.windowWidth;
+	args({"-h", "--height"}) >> config.windowHeight;
+
+	auto app = Application{};
+	auto desktopContext = desktop::PlatformContext{};
+	auto window = desktopContext.createWindow(config.windowWidth, config.windowHeight, config.windowTitle);
+	auto rendering = RenderingSystem{fl::backend::Backend::OPENGL, window};
+	auto input = desktop::InputSystem{window};
+	auto ui = UserInterfaceSystem{rendering.getEngine(), window};
+	ui.setMaterial(toShared(createMaterial(rendering.getEngine(), {ASSETS_UI_BLIT_FILAMAT, ASSETS_UI_BLIT_FILAMAT_SIZE})));
+	ui.setFontTexture(toShared(imguiCreateTextureAtlas(rendering.getEngine(), {ASSETS_ROBOTO_MEDIUM_TTF, ASSETS_ROBOTO_MEDIUM_TTF_SIZE})));
+
+	auto editor = editor::SceneEditorSystem{rendering.getEngine(), window, input.getState()};
+
+	// Connect all Systems to the Application Main Loop
+	app >> desktopContext >> input >> rendering >> ui >> editor;
+
+	// Connect Desktop Events to All Systems
+	desktopContext >> app >> input >> rendering >> ui >> editor;
+
+	// Connect Gui Render to Editor
+	ui >> editor;
+
+	// Connect Rendering to Editor and UI
+	rendering >> editor >> ui;
+
+	return app.run();
 }
 ```
-###### See also [Spatial.Sandbox/src/main.cpp#L13](https://github.com/luizgabriel/Spatial.Engine/blob/master/Spatial.Sandbox/src/main.cpp#L13)
+###### See also [Spatial.Editor/src/main.cpp](https://github.com/luizgabriel/Spatial.Engine/blob/cc6096997b3546c87d4cc45d33a69b275f1dd828/Spatial.Editor/src/main.cpp#L29)
 
-## The File System
-Well, let's understand step by step how it all happens.
-First, we inform the directory system where our assets are:
+## Parsing Command Line Arguments
+This part it's not related to the engine itself. The editor was design to be started from the command line, so the [Argh! Library](https://github.com/adishavit/argh) was used for that purpose.
 ```cpp
-Asset::init(path{argv[0]}.parent_path() / "assets");
+const auto args = argh::parser(argc, argv, argh::parser::PREFER_PARAM_FOR_UNREG_OPTION);
+const auto executablePath = fs::path{args[0]}.parent_path();
+
+auto config = SetupConfig{"Spatial Engine | Editor", 1280, 720};
+args({"-w", "--width"}) >> config.windowWidth;
+args({"-h", "--height"}) >> config.windowHeight;
 ```
-This way, whenever we read a file, it will be relative to that directory. In this case, when the project is compiled it goes to a folder called `assets/` next to the executable folder. This should be the first command to execute to ensure that all necessary files are read correctly.
+The first argument it's always the executable path. We can use this information for reading asset files relative to the working directory.
+It also accepts a width and height options.
 
-## Reading Configuration Files
-You can read configuration files with the readConfigFile() function. We use this file to define the window properties and ui options.
+## The Application
+
+The `Application` its the subsystem which controls the [Game Loop](https://gameprogrammingpatterns.com/game-loop.html#take-a-little-nap) (we'll talk more about the Event System later). Without the application, all other subsystems are just loose parts with no behavior.
+
 ```cpp
-const auto config = readConfigFile("config/application.toml");
-```
-
-## The User-Defined Systems
-You can add, replace or remove subsystems.  The `Sandbox` class is an example of an user-defined subsystem.
-```cpp
-auto sandbox = System<Sandbox>{app, rendering};
-```
-
-## The System\<T\> pattern
-This template class encapsulates the connect/disconnect logic of any T object with the Application routine in a RAII style. Without it, you'd have to be explicit:
-```cpp
-auto sandbox = Sandbox{rendering};
-connect(app, sandbox);
-
-// Goes out of scope
-disconnect(app, sandbox);
+auto app = Application{};
 ```
 
-## The setup function.
+## The Desktop Platform
 
-If you don't want to modify or overwrite the default subsystems of the engine, the setup function is the fastest way to configure all basic subsystems. It initializes the Rendering System, the Input System, the User Interface System and creates the main window. You can access a reference to all these subsystems with the `services` variable.
+The engine editor it's a desktop application. To create desktop windows we need to create the context first. Later we may implement other type of contexts.
+
 ```cpp
-setup(config, [](auto& app, auto& services) {
-	//
-	// Your subsystems
-	//
-
-	// Starts the main loop
-	return app.run();
-});
+auto desktopContext = desktop::PlatformContext{};
+auto window = desktopContext.createWindow(config.windowWidth, config.windowHeight, config.windowTitle);
 ```
+
+## The Rendering Engine
+This is the subsystem which wraps the usage of the [Filament Library](https://github.com/google/filament). The rendering engine depends on the window to create the OpenGL Context, initialize buffers, etc.
+
+```cpp
+auto rendering = RenderingSystem{fl::backend::Backend::OPENGL, window};
+```
+
+You can also instantiate the rendering engine as:
+```cpp
+auto rendering = RenderingSystem{fl::backend::Backend::OPENGL, window.getNativeHandle()};
+```
+The `window.getNativeHandle()` method needs to return the native window handle (HWND on Windows, X11 Window for Unix and NSView for MacOS)
+
+
+## The Input Engine
+```cpp
+auto input = desktop::InputSystem{window};
+```
+
+This line creates a system responsible for mantanning the `desktop::InputState` of the `desktop::PlatformContext`.
+We need to call `input.getState()` to get the read input or mouse in the game loop. 
+
+> PS.: There is no "Input::pressed(...)" facade or singleton here. Just clear dependencies throughout the code. As a design mindset we tend to avoid the usage of Singletons because of its undesired effects it may cause on the application. 
+>
+> See also: [Retiring the Singleton Pattern: Concrete Suggestions for What to use Instead - Peter Muldoon](https://www.youtube.com/watch?v=K5c7uvWe_hw)
+
+
+## The User Interface System
+The `UserInterfaceSystem` its a wrapper implementation for the [ImGUI Library](https://github.com/ocornut/imgui) for the Filament's renderer.
+
+```cpp
+auto ui = UserInterfaceSystem{rendering.getEngine(), window};
+ui.setMaterial(toShared(createMaterial(rendering.getEngine(), {ASSETS_UI_BLIT_FILAMAT, ASSETS_UI_BLIT_FILAMAT_SIZE})));
+ui.setFontTexture(toShared(imguiCreateTextureAtlas(rendering.getEngine(), {ASSETS_ROBOTO_MEDIUM_TTF, ASSETS_ROBOTO_MEDIUM_TTF_SIZE})));
+```
+
+There are some resources which it depends one: the [ui_blit.mat](https://github.com/luizgabriel/Spatial.Engine/blob/cc6096997b3546c87d4cc45d33a69b275f1dd828/Spatial.Editor/assets/materials/ui_blit.mat#L23) and the Roboto Medium Font. As it's not good to be carring assets all around with the editor executable just to make the engine works, we compile and embed these resources with the code and access it through these generated `ASSETS_*` variables.
+
+## The Editor System
+
+Here where the editor logic lives and dies. You can create your own systems too and uses as your `Game` class, it's up to you.
+```cpp
+auto editor = editor::SceneEditorSystem{rendering.getEngine(), window, input.getState()};
+```
+
+Can you see that the editor depends on the _engine_, the instantiated _window_ and the _input state_? Clear dependencies make things more readable and I personally like it. It need the engine to create renderables, light, scenes and etc. It needs the window class for calling `warpMouse` commands (this may change in the future). And also it needs to read the input state for performing some actions based on your input and mouse at runtime.
+
+## Linking all together
+
+Now we need to connect everything together through the event system. 
+```cpp
+// Connect all Systems to the Application Main Loop
+app >> desktopContext >> input >> rendering >> ui >> editor;
+
+// Connect Desktop Events to All Systems
+desktopContext >> app >> input >> rendering >> ui >> editor;
+
+// Connect Gui Render to Editor
+ui >> editor;
+
+// Connect Rendering to Editor and UI
+rendering >> editor >> ui;
+```
+
+The `>>` operator it's just sugar syntax for:
+```cpp
+connect(app, desktopContext);
+connect(app, input);
+connect(app, rendering);
+connect(app, ui);
+connect(app, editor);
+```
+
