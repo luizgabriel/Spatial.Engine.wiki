@@ -1,10 +1,10 @@
 # The Event Queue
 
-The application owns the main event queue. When we connect our subsystems to the application routine, we're able to be notified of any event. These events can be input ones, like: mouse-movement, mouse-scroll, key-press, window-resize; or game loop events, like: frame-start, frame-update, frame-end, draw-ui. This event queue pattern is a nice decoupling way of communicating between subsystems and some resource events.
+The application owns the main event queue. When we connect our subsystems to the application routine, we're able to be notified of any event. These events can be input ones, like mouse-movement, mouse-scroll, key-press, window-resize; or game loop events, like frame-start, frame-update, frame-end, draw-ui. This event queue pattern is a nice decoupling way of communicating between subsystems and some resource events.
 
 # Game Loop Events
 
-All theses member functions are optional. The connect function uses static reflections to check the existence of these functions. So, they must match the below signature.
+All these member functions are optional. The connect function uses static reflections to check the existence of these functions. So, they must match the below signature.
 
 ```cpp
 struct MySubSystem
@@ -33,6 +33,7 @@ struct MySubSystem
 
 To instantiate and connect the subsystem
 ```cpp
+auto app = spatial::Application{};
 auto mySys = MySubSystem{};
 app >> mySys;
 ```
@@ -42,7 +43,6 @@ app >> mySys;
 There is a slightly different approach for the window events.
 
 ```cpp
-#include <spatial/common/EventQueue.h>
 #include <spatial/desktop/PlatformEvent.h>
 using namespace spatial;
 
